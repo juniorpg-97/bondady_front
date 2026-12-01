@@ -321,3 +321,6 @@ header, footer { background: #fffcf6; }
 @media (max-width: 700px) {
   .perfil-formulario, .perfil-mascotas { grid-template-columns: minmax(0, 1fr); }
 }
+
+.imagen-admin img { display: block; width: min(100%, 16rem); max-height: 12rem; object-fit: contain; object-position: left center; border-radius: 0.75rem; }
+.imagen-admin input[type="file"] { min-width: 0; max-width: 100%; }

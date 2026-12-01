@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { useSession } from '../store/session'
 import type { Credenciales, Registro } from '../schemas/auth'
-import type { Contenido, DatosPerfil, Estado, Historial, Mascota, Movimiento, Operacion, Producto, Promocion, Recompensa, Sesion, Tarjeta, Usuario } from '../types/api'
+import type { DatosContenido, DatosPerfil, Estado, Historial, Mascota, Movimiento, Operacion, Producto, Promocion, Recompensa, Sesion, Tarjeta, Usuario } from '../types/api'
 
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 const publico = axios.create({baseURL, timeout: 12000})
@@ -63,17 +63,24 @@ export const tarjetas = {
     return privado.post<Movimiento & {claveOperacion: string}>(ruta, operacion.cuerpo).then(r => r.data)
   },
 }
-function crud<T extends Estado, D>(ruta: string) {
+function crud<T extends Estado, D>(ruta: string, preparar: (body: Partial<D>, foto?: File | null) => unknown = body => body) {
   return {
     listar: () => privado.get<T[]>(ruta).then(r => r.data),
-    crear: (body: D) => privado.post<T>(ruta, body).then(r => r.data),
-    editar: (id: string, body: Partial<D>) => privado.patch<T>(`${ruta}/${segmento(id)}`, body).then(r => r.data),
+    crear: (body: D, foto?: File | null) => privado.post<T>(ruta, preparar(body, foto)).then(r => r.data),
+    editar: (id: string, body: Partial<D>, foto?: File | null) => privado.patch<T>(`${ruta}/${segmento(id)}`, preparar(body, foto)).then(r => r.data),
     estado: (id: string, activo: boolean) => privado.patch<T>(`${ruta}/${segmento(id)}/estado`, {activo}).then(r => r.data),
   }
 }
+function contenidoMultipart(body: Record<string, string | number>, foto?: File | null) {
+  const datos = new FormData()
+  for (const [campo, valor] of Object.entries(body)) datos.set(campo, String(valor))
+  if (foto) datos.set('foto', foto)
+  if (foto === null) datos.set('quitarImagen', 'true')
+  return datos
+}
 export const admin = {
-  productos: crud<Producto, Contenido & {precio: number}>('/productos'),
-  promociones: crud<Promocion, Contenido & {desde: string; hasta: string}>('/promociones'),
-  recompensas: crud<Recompensa, Contenido & {costoSellos: number}>('/recompensas'),
+  productos: crud<Producto, DatosContenido & {precio: number}>('/productos', contenidoMultipart),
+  promociones: crud<Promocion, DatosContenido & {desde: string; hasta: string}>('/promociones', contenidoMultipart),
+  recompensas: crud<Recompensa, DatosContenido & {costoSellos: number}>('/recompensas', contenidoMultipart),
   personal: crud<Usuario, Registro>('/usuarios/personal'),
 }

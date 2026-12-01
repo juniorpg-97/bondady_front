@@ -7,10 +7,10 @@ import type { Recompensa } from '../types/api'
 
 const fecha = new Intl.DateTimeFormat('es-PE')
 
-export function ImagenContenido({url}: {url: string}) {
+export function ImagenContenido({url, alt = ''}: {url: string; alt?: string}) {
   const [fallida, setFallida] = useState('')
   return url.trim() && url !== fallida
-    ? <img src={url} alt="" loading="lazy" onError={() => setFallida(url)}/>
+    ? <img src={url} alt={alt} loading="lazy" onError={() => setFallida(url)}/>
     : null
 }
 

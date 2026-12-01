@@ -9,7 +9,8 @@ export interface Mascota {
   id: string; nombre: string; raza: string; sexo: SexoMascota
   fechaNacimiento: string | null; edadMeses: number | null; edadRegistradaEn: string | null; foto: string | null
 }
-export interface Contenido { nombre: string; descripcion: string; imagenUrl: string }
+export interface DatosContenido { nombre: string; descripcion: string }
+export interface Contenido extends DatosContenido { imagenUrl: string }
 export interface Estado { id: string; activo: boolean }
 export type Producto = Contenido & Estado & { precio: string }
 export type Promocion = Contenido & Estado & { desde: string; hasta: string }
