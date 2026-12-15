@@ -1,0 +1,10 @@
+Bondady Pet — recursos oficiales
+
+Copia los recursos a public/branding/.
+Encabezado: logo-header-320x160.webp, mostrar a 160×80 CSS o menos.
+Inicio de sesión: logo-login-640x320.webp, mostrar a 320×160 CSS o menos.
+Manifest: icon-192.png e icon-512.png (purpose: any).
+Manifest: icon-maskable-512.png (purpose: maskable).
+iOS: apple-touch-icon.png (180×180).
+Navegador: favicon.ico (16, 32, 48 y 64 px).
+El favicon usa un recorte del perrito. Los otros formatos incluyen el logotipo completo.

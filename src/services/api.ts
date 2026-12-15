@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useSession } from '../store/session'
-import type { Credenciales, Registro } from '../schemas/auth'
+import type { AltaPersonal, Credenciales, Registro } from '../schemas/auth'
 import type { DatosContenido, DatosPerfil, Estado, Historial, Mascota, Movimiento, Operacion, Producto, Promocion, Recompensa, Sesion, Tarjeta, Usuario } from '../types/api'
 
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
@@ -82,5 +82,5 @@ export const admin = {
   productos: crud<Producto, DatosContenido & {precio: number}>('/productos', contenidoMultipart),
   promociones: crud<Promocion, DatosContenido & {desde: string; hasta: string}>('/promociones', contenidoMultipart),
   recompensas: crud<Recompensa, DatosContenido & {costoSellos: number}>('/recompensas', contenidoMultipart),
-  personal: crud<Usuario, Registro>('/usuarios/personal'),
+  personal: crud<Usuario, AltaPersonal>('/usuarios/personal'),
 }

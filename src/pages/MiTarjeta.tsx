@@ -8,6 +8,8 @@ import { meta, sellos } from "./Club";
 import { descargarTarjeta } from "../lib/qr";
 import type { Tarjeta } from "../types/api";
 
+const huellasVisibles = (objetivo?: number) => Math.min(objetivo ?? 10, 20);
+
 function Huellas({
   saldo,
   objetivo,
@@ -15,7 +17,7 @@ function Huellas({
   saldo: number;
   objetivo?: number;
 }) {
-  const visibles = Math.min(objetivo ?? 10, 20);
+  const visibles = huellasVisibles(objetivo);
   return (
     <div className="club-huellas">
       <p>
@@ -54,7 +56,14 @@ function DescargaTarjeta({tarjeta}: {tarjeta: Tarjeta}) {
   async function descargar() {
     setBusy(true)
     setError('')
-    try { await descargarTarjeta(tarjeta.usuario.nombre, tarjeta.codigo) }
+    try {
+      await descargarTarjeta(
+        tarjeta.usuario.nombre,
+        tarjeta.codigo,
+        tarjeta.saldo,
+        huellasVisibles(meta(tarjeta)?.costoSellos),
+      )
+    }
     catch { setError('No se pudo descargar la tarjeta. Inténtalo otra vez.') }
     finally { setBusy(false) }
   }

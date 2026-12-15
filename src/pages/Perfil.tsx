@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { PawPrint, UserRound } from 'lucide-react'
+import { PawPrint, TriangleAlert, UserRound } from 'lucide-react'
+import { CerrarSesion } from "../componentes/CerrarSesion"
 import { Feedback } from '../componentes/ui/Feedback'
 import { useResource } from '../hooks/useResource'
 import { mensaje, perfil } from '../services/api'
@@ -171,12 +172,13 @@ function FormMascota({mascota, cerrar, actualizar}: {mascota?: Mascota; cerrar: 
 function MisMascotas() {
   const mascotas = useResource(perfil.mascotas)
   const [edicion, setEdicion] = useState<Mascota | 'nueva' | null>(null)
+  const dialogo = useRef<HTMLDialogElement>(null)
+  const [seleccion, setSeleccion] = useState<Mascota | null>(null)
   const [eliminando, setEliminando] = useState(false)
   const [error, setError] = useState('')
   const [estado, setEstado] = useState('')
 
   async function eliminar(mascota: Mascota) {
-    if (!window.confirm(`¿Eliminar a ${mascota.nombre} de tus mascotas?`)) return
     setEliminando(true)
     setError('')
     setEstado('')
@@ -206,6 +208,16 @@ function MisMascotas() {
       }}/>}
     {estado && <p role="status">{estado}</p>}
     {error && <p role="alert">{error}</p>}
+    <dialog ref={dialogo} aria-labelledby="confirmar-mascota" onClose={() => setSeleccion(null)}>
+      <h3 id="confirmar-mascota">&iquest;Eliminar a {seleccion?.nombre} de tus mascotas?</h3>
+      <div className="actions">
+        <button className="secondary" onClick={() => dialogo.current?.close()}>Cancelar</button>
+        <button disabled={!seleccion || eliminando} onClick={() => {
+          dialogo.current?.close()
+          if (seleccion) void eliminar(seleccion)
+        }}><TriangleAlert size={18} aria-hidden="true"/> Eliminar mascota</button>
+      </div>
+    </dialog>
     <Feedback {...mascotas} retry={mascotas.reload}>
       {mascotas.data?.length === 0 && !edicion && <p>Aún no has registrado mascotas.</p>}
       <div className="perfil-mascotas">
@@ -217,7 +229,7 @@ function MisMascotas() {
           </div>
           <div className="actions perfil-ancho">
             <button className="secondary" disabled={eliminando || !!edicion} onClick={() => { setEstado(''); setEdicion(mascota) }}>Editar</button>
-            <button className="secondary" disabled={eliminando || !!edicion} onClick={() => void eliminar(mascota)}>Eliminar</button>
+            <button disabled={eliminando || !!edicion} onClick={() => { setSeleccion(mascota); dialogo.current?.showModal() }}><TriangleAlert size={18} aria-hidden="true"/> Eliminar mascota</button>
           </div>
         </article>)}
       </div>
@@ -237,8 +249,6 @@ export function Perfil() {
       <Feedback {...datos} retry={datos.reload}>{datos.data && <MisDatos inicial={datos.data}/>}</Feedback>
     </section>
     <MisMascotas/>
-    <button className="logout-button" onClick={() => useSession.getState().salir()}>
-      <UserRound size={17}/> Cerrar sesión
-    </button>
+    <CerrarSesion/>
   </div>
 }

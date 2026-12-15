@@ -102,7 +102,7 @@ export function Personal({usuarioId}: {usuarioId: string}) {
       {scan && <Suspense fallback={<p role="status">Preparando cámara…</p>}><Scanner onCode={buscar} onClose={() => setScan(false)}/></Suspense>}
       <form onSubmit={event => {event.preventDefault(); if (!offline && !intencion && codigo.trim()) void buscar(codigo.trim())}}>
         <label>Código de tarjeta<input value={codigo} onChange={event => setCodigo(event.target.value)} autoCapitalize="none" spellCheck={false}/></label>
-        <button disabled={busy || offline || !!intencion || !codigo.trim()}><Search size={18}/> Buscar tarjeta</button>
+        <button className="buscar-tarjeta" disabled={busy || offline || !!intencion || !codigo.trim()}><Search size={18}/> Buscar tarjeta</button>
       </form>
     </article>}
     {tarjeta && !pendiente && <article className="box">
@@ -114,7 +114,7 @@ export function Personal({usuarioId}: {usuarioId: string}) {
       </div> : <>
         <form onSubmit={event => {event.preventDefault(); if (motivo.trim()) {setScan(false); setIntencion({tipo:'compra', motivo:motivo.trim()})}}}>
           <label>Motivo de la compra<input value={motivo} onChange={event => setMotivo(event.target.value)} maxLength={300} required/></label>
-          <button disabled={busy || offline || !motivo.trim()}>Registrar compra</button>
+          <button className="registrar-compra" disabled={busy || offline || !motivo.trim()}>Registrar compra</button>
         </form>
         <h3>Recompensas disponibles</h3>
         {tarjeta.recompensasDisponibles.length === 0 && <p>No hay recompensas disponibles para esta tarjeta.</p>}

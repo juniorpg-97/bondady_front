@@ -1,3 +1,4 @@
+import { TriangleAlert } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { ImagenContenido } from './ContenidoClub'
 
@@ -37,6 +38,6 @@ export function CampoImagenContenido({actual, foto, disabled, cambiar}: {
     {(foto || url) && <button type="button" className="secondary" disabled={disabled} onClick={() => {
       setError('')
       cambiar(null)
-    }}>Quitar imagen</button>}
+    }}><TriangleAlert size={18} aria-hidden="true"/> Quitar imagen</button>}
   </div>
 }

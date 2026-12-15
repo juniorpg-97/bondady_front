@@ -1,3 +1,4 @@
+import { TriangleAlert } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { NavLink, Navigate, useOutletContext, useParams } from 'react-router-dom'
 import { admin, mensaje } from '../services/api'
@@ -98,7 +99,7 @@ function Gestion<T extends Estado & {nombre:string}, D>({titulo, api, campos, in
         {imagen && <div className="imagen-admin"><ImagenContenido url={imagen(item)}/></div>}
         <div className="actions">
           <button className="secondary" disabled={disabled} onClick={() => {setError(''); setForm({item, values:inicial(item)})}}>Editar {item.nombre}</button>
-          <button className="secondary" disabled={disabled || !!form} onClick={() => void guardar(() => api.estado(item.id, !item.activo))}>{item.activo ? 'Desactivar' : 'Activar'} {item.nombre}</button>
+          <button className="secondary" disabled={disabled || !!form} onClick={() => void guardar(() => api.estado(item.id, !item.activo))}>{item.activo && <TriangleAlert size={18} aria-hidden="true"/>}{item.activo ? 'Desactivar' : 'Activar'} {item.nombre}</button>
         </div>
       </li>)}</ul>
     </Feedback>
