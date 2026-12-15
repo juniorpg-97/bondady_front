@@ -34,7 +34,9 @@ export function Landing() {
           </Link>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <PawPrint strokeWidth={1.2} />
+          <div className="hero-imagen">
+            <img src="/branding/bondady-hero-miel.png" alt="" />
+          </div>
           <Gift className="gift" strokeWidth={1.5} />
         </div>
       </section>
